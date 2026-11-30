@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mac & Chill — Creamy Mac & Crispy Chicken</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cheese: {
+                            light: '#FFF9E6',
+                            DEFAULT: '#F9B818',
+                            dark: '#E09B00',
+                            deep: '#4A2511',
+                            sauce: '#7A1C1C'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .cheese-pattern {
+            background-color: #F9B818;
+            background-image: radial-gradient(#E09B00 2px, transparent 2px), radial-gradient(#E09B00 2px, #F9B818 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-cheese-light text-cheese-deep font-sans antialiased selection:bg-cheese selection:text-cheese-deep">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-cheese shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Brand (FOTO 4: FOTO PROFIL) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <img id="ui-photo-profil-nav" src="fotologo.jpeg" alt="Logo Mac & Chill" class="w-12 h-12 rounded-full object-cover border-2 border-cheese-deep shadow-sm group-hover:scale-105 transition">
+                    <div>
+                        <span class="font-display text-2xl font-bold text-cheese-deep tracking-tight block leading-none">Mac & Chill</span>
+                        <span class="text-xs font-semibold text-amber-600">@mac.nchil</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 font-semibold text-sm">
+                    <a href="#produk" class="hover:text-amber-600 transition">Menu & Add-On</a>
+                    <button type="button" onclick="openCheckoutModal()" class="hover:text-amber-600 transition font-semibold">Form Pemesanan</button>
+                    <a href="#testimoni" class="hover:text-amber-600 transition">Ulasan</a>
+                    <a href="#faq" class="hover:text-amber-600 transition">FAQ</a>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Tombol Buka Panel Admin -->
+                    <button type="button" onclick="toggleAdminModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 text-cheese-deep hover:bg-amber-200 border border-amber-300 transition flex items-center gap-1.5" title="Panel Pengaturan Admin">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span class="hidden sm:inline">Admin</span>
+                    </button>
+
+                    <!-- CTA Form Pemesanan -->
+                    <button type="button" onclick="openCheckoutModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold text-sm px-4 py-2.5 rounded-full shadow-md hover:shadow-lg transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Pesan Sekarang</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden cheese-pattern pt-10 pb-16 lg:py-20 border-b-4 border-cheese-deep">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6 bg-white/95 p-6 sm:p-10 rounded-3xl border-4 border-cheese-deep shadow-[8px_8px_0px_#4A2511]">
+                    <div class="inline-flex items-center gap-2 bg-cheese-light border border-cheese-dark px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-cheese-deep">
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse" id="store-status-dot"></span>
+                        <span id="store-status-text">Open Order • Pangkal Pinang & Sekitarnya</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-cheese-deep leading-tight">
+                        Lumer Kejunya, <br>
+                        <span class="text-amber-500 drop-shadow-[1px_1px_0px_#4A2511]">Crispy Ayamnya!</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-700 leading-relaxed">
+                        Perpaduan makaroni saus keju <em>creamy</em> yang melimpah dengan potongan ayam krispi renyah dan siraman saus BBQ spesial. Bikin momen santai kamu makin nikmat!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button type="button" onclick="openCheckoutModal()" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg hover:-translate-y-0.5 transition flex items-center justify-center gap-2.5 text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Isi Form Pemesanan</span>
+                        </button>
+                        <a href="https://instagram.com/mac.nchil" target="_blank" rel="noopener" class="w-full sm:w-auto bg-cheese-deep hover:bg-stone-800 text-white font-bold px-7 py-4 rounded-2xl shadow-md hover:-translate-y-0.5 transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-brands fa-instagram text-xl text-cheese"></i>
+                            <span>@mac.nchil</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Poster Hero (FOTO 1: POSTER) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm rounded-3xl overflow-hidden border-4 border-cheese-deep shadow-[10px_10px_0px_#4A2511] bg-cheese rotate-1 hover:rotate-0 transition duration-300">
+                        <img id="ui-photo-poster" src="fotoposter.jpeg" alt="Poster Creamy Mac & Crispy Chicken" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- KATALOG MAKANAN & ADD-ON -->
+    <section id="produk" class="py-16 lg:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-100 px-3 py-1 rounded-full">Katalog Makanan & Add-On</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-cheese-deep mt-3">Pilih Porsi & Topping Favoritmu</h2>
+            <p class="text-stone-600 mt-2">Atur jumlah porsi Mac & Chill beserta Add-On di bawah ini, lalu klik tombol untuk membuka pop-up Form Pemesanan & Pembayaran.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Kartu Menu Utama (FOTO 5: FOTO PRODUK) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl border-2 border-cheese-deep overflow-hidden shadow-lg">
+                <div class="relative">
+                    <img id="ui-photo-produk" src="fotomac.jpg" alt="Mac & Chill Box" class="w-full h-72 sm:h-80 object-cover">
+                    <span class="absolute top-4 left-4 bg-cheese text-cheese-deep font-display font-bold px-4 py-1.5 rounded-full border-2 border-cheese-deep text-sm shadow">
+                        Best Seller
+                    </span>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-cheese-deep">Mac & Chill Original Box</h3>
+                            <p class="text-sm text-stone-500">Creamy Mac & Cheese + Crispy Chicken + Saus BBQ</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-stone-400 block">Harga Per Porsi</span>
+                            <span id="display-main-price" class="font-display text-2xl font-bold text-amber-600">Rp 20.000</span>
+                        </div>
+                    </div>
+
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+                        Makaroni lembut yang dimasak dengan racikan keju cheddar pilihan yang gurih dan <em>creamy</em>, dilengkapi potongan dada ayam fillet goreng tepung yang renyah di luar, <em>juicy</em> di dalam, serta siraman saus smokey BBQ.
+                    </p>
+
+                    <!-- Kontrol Porsi Utama -->
+                    <div class="flex items-center justify-between bg-cheese-light p-4 rounded-2xl border-2 border-amber-300 mb-6">
+                        <div>
+                            <span class="font-bold text-base block text-cheese-deep">Porsi Mac & Chill Box</span>
+                            <span class="text-xs text-stone-500">Tekan + / - untuk memilih jumlah porsi</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="updateQty('main', -1)" class="w-9 h-9 rounded-xl bg-white border-2 border-cheese-deep font-bold text-base hover:bg-amber-100">-</button>
+                            <span id="qty-main-card" class="font-display font-bold text-xl w-6 text-center">1</span>
+                            <button type="button" onclick="updateQty('main', 1)" class="w-9 h-9 rounded-xl bg-cheese border-2 border-cheese-deep font-bold text-base hover:bg-cheese-dark">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Add-On (FOTO 2 SOSIS & FOTO 3 TELUR REBUS) -->
+                    <div class="border-t border-amber-200 pt-6">
+                        <h4 class="font-display text-lg font-bold text-cheese-deep mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-amber-500"></i> Ekstra Topping (Add-On)
+                        </h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Add-On 1: Sosis (FOTO 2) -->
+                            <div class="flex items-center gap-3 p-3 rounded-2xl border-2 border-amber-200 bg-cheese-light/50 hover:border-cheese transition">
+                                <img id="ui-photo-sosis" src="fotososis.jpeg" alt="Add On Sosis" class="w-16 h-16 rounded-xl object-cover border border-amber-300 flex-shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm text-cheese-deep truncate">Ekstra Sosis</h5>
+                                    <p id="display-sosis-price" class="text-xs font-semibold text-amber-700">+ Rp 4.000</p>
+                                    <div class="flex items-center gap-2 mt-1.5">
+                                        <button type="button" onclick="updateQty('sosis', -1)" class="w-6 h-6 rounded-lg bg-white border border-stone-300 font-bold text-xs hover:bg-amber-100">-</button>
+                                        <span id="qty-sosis-card" class="text-sm font-bold w-4 text-center">0</span>
+                                        <button type="button" onclick="updateQty('sosis', 1)" class="w-6 h-6 rounded-lg bg-cheese border border-cheese-deep font-bold text-xs hover:bg-cheese-dark">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Add-On 2: Telur Rebus (FOTO 3) -->
+                            <div class="flex items-center gap-3 p-3 rounded-2xl border-2 border-amber-200 bg-cheese-light/50 hover:border-cheese transition">
+                                <img id="ui-photo-telur" src="fototelur.jpeg" alt="Add On Telur Rebus" class="w-16 h-16 rounded-xl object-cover border border-amber-300 flex-shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm text-cheese-deep truncate">Telur Rebus</h5>
+                                    <p id="display-telur-price" class="text-xs font-semibold text-amber-700">+ Rp 3.000</p>
+                                    <div class="flex items-center gap-2 mt-1.5">
+                                        <button type="button" onclick="updateQty('telur', -1)" class="w-6 h-6 rounded-lg bg-white border border-stone-300 font-bold text-xs hover:bg-amber-100">-</button>
+                                        <span id="qty-telur-card" class="text-sm font-bold w-4 text-center">0</span>
+                                        <button type="button" onclick="updateQty('telur', 1)" class="w-6 h-6 rounded-lg bg-cheese border border-cheese-deep font-bold text-xs hover:bg-cheese-dark">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Singkat & Tombol Lanjut ke Form (Membuka Pop-Up Checkout) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl border-4 border-cheese-deep p-6 sm:p-8 shadow-[8px_8px_0px_#F9B818]">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Langkah 1 dari 2</span>
+                <h3 class="font-display text-2xl font-bold text-cheese-deep mt-3 mb-2">Porsi Terpilih</h3>
+                <p class="text-xs text-stone-500 mb-5">Setiap perubahan porsi otomatis tersinkronisasi saat Anda membuka pop-up Form Pemesanan & Pembayaran.</p>
+
+                <div class="space-y-2.5 text-sm bg-cheese-light p-4 rounded-2xl border border-amber-300 mb-5">
+                    <div class="flex justify-between">
+                        <span class="text-stone-700">Mac & Chill Box (<span id="sum-qty-main">1</span>x)</span>
+                        <span id="sum-sub-main" class="font-bold">Rp 20.000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-stone-700">Add-On Sosis (<span id="sum-qty-sosis">0</span>x)</span>
+                        <span id="sum-sub-sosis" class="font-bold">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-stone-700">Add-On Telur Rebus (<span id="sum-qty-telur">0</span>x)</span>
+                        <span id="sum-sub-telur" class="font-bold">Rp 0</span>
+                    </div>
+                    <div class="border-t border-amber-300 pt-2.5 flex justify-between items-center">
+                        <span class="font-bold text-cheese-deep">Total Pesanan</span>
+                        <span id="card-order-total" class="font-display text-xl font-bold text-amber-700">Rp 20.000</span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="openCheckoutModal()" class="w-full bg-cheese-deep hover:bg-stone-800 text-white font-bold py-3.5 px-5 rounded-2xl shadow transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <span>Lanjutkan Form Pemesanan & Pembayaran</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- POP-UP / MODAL MENGAMBANG LANGKAH 2 • CHECKOUT (FORM PEMESANAN & PEMBAYARAN) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" onclick="handleCheckoutBackdropClick(event)">
+        <div class="bg-amber-50 rounded-3xl border-4 border-cheese-deep max-w-5xl w-full p-5 sm:p-8 shadow-2xl my-auto max-h-[92vh] overflow-y-auto relative">
+            
+            <!-- Header Pop-Up Checkout -->
+            <div class="flex items-start justify-between gap-4 border-b-2 border-amber-200 pb-4 mb-6 sticky top-0 bg-amber-50/95 backdrop-blur-sm z-10 pt-1">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cheese-deep bg-cheese px-3.5 py-1 rounded-full border border-cheese-deep inline-block">Langkah 2 • Checkout</span>
+                    <h2 id="checkout-modal-title" class="font-display text-2xl sm:text-3xl font-bold text-cheese-deep mt-2">Form Pemesanan & Pembayaran</h2>
+                    <p class="text-xs sm:text-sm text-stone-600 mt-0.5">Lengkapi data pengiriman dan pilih metode pembayaran sebelum mengirim pesanan ke WhatsApp penjual.</p>
+                </div>
+                <button type="button" onclick="closeCheckoutModal()" class="w-10 h-10 rounded-full bg-white hover:bg-amber-100 text-cheese-deep border-2 border-cheese-deep font-bold text-xl flex items-center justify-center flex-shrink-0 transition" aria-label="Tutup form pemesanan">&times;</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                
+                <!-- Kolom Kiri: Data Pemesan, Jumlah Porsi & Metode Pembayaran -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border-4 border-cheese-deep p-5 sm:p-7 shadow-[6px_6px_0px_#4A2511] space-y-6">
+                    
+                    <!-- Nama Pemesan & Alamat Pengiriman -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="cust-name" class="block text-xs font-bold uppercase text-cheese-deep mb-1.5">Nama Pemesan *</label>
+                            <input type="text" id="cust-name" required placeholder="Masukkan nama lengkap kamu" class="w-full px-4 py-3 rounded-xl border-2 border-stone-200 focus:outline-none focus:border-cheese-deep text-sm bg-cheese-light/30">
+                        </div>
+                        <div>
+                            <label for="cust-phone" class="block text-xs font-bold uppercase text-cheese-deep mb-1.5">No. HP / WA Aktif (Opsional)</label>
+                            <input type="text" id="cust-phone" placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border-2 border-stone-200 focus:outline-none focus:border-cheese-deep text-sm bg-cheese-light/30">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cust-address" class="block text-xs font-bold uppercase text-cheese-deep mb-1.5">Alamat Pengiriman *</label>
+                        <textarea id="cust-address" rows="3" required placeholder="Tulis alamat lengkap, patokan lokasi, serta catatan tambahan (misal: saus BBQ dipisah)..." class="w-full px-4 py-3 rounded-xl border-2 border-stone-200 focus:outline-none focus:border-cheese-deep text-sm bg-cheese-light/30"></textarea>
+                    </div>
+
+                    <!-- Jumlah Porsi Mac and Chill dan Add-Onnya di dalam Form -->
+                    <div class="border-t-2 border-dashed border-amber-200 pt-5">
+                        <h3 class="font-display text-lg font-bold text-cheese-deep mb-3">Jumlah Porsi Mac & Chill dan Add-On</h3>
+                        <div class="space-y-3">
+                            <!-- Mac & Chill Box -->
+                            <div class="flex items-center justify-between bg-cheese-light p-3.5 rounded-2xl border border-amber-300">
+                                <div>
+                                    <span class="font-bold text-sm text-cheese-deep block">Mac & Chill Box</span>
+                                    <span id="form-unit-main" class="text-xs text-stone-500">Rp 20.000 / porsi</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <button type="button" onclick="updateQty('main', -1)" class="w-8 h-8 rounded-lg bg-white border border-cheese-deep font-bold hover:bg-amber-100">-</button>
+                                    <span id="qty-main-form" class="font-display font-bold text-base w-5 text-center">1</span>
+                                    <button type="button" onclick="updateQty('main', 1)" class="w-8 h-8 rounded-lg bg-cheese border border-cheese-deep font-bold hover:bg-cheese-dark">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Add-On Sosis & Telur Rebus -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="flex items-center justify-between bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                                    <div>
+                                        <span class="font-bold text-xs sm:text-sm text-cheese-deep block">Add-On Sosis</span>
+                                        <span id="form-unit-sosis" class="text-[11px] text-stone-500">+ Rp 4.000</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" onclick="updateQty('sosis', -1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 font-bold text-xs hover:bg-amber-100">-</button>
+                                        <span id="qty-sosis-form" class="font-display font-bold text-sm w-4 text-center">0</span>
+                                        <button type="button" onclick="updateQty('sosis', 1)" class="w-7 h-7 rounded-lg bg-cheese border border-cheese-deep font-bold text-xs hover:bg-cheese-dark">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                                    <div>
+                                        <span class="font-bold text-xs sm:text-sm text-cheese-deep block">Add-On Telur Rebus</span>
+                                        <span id="form-unit-telur" class="text-[11px] text-stone-500">+ Rp 3.000</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" onclick="updateQty('telur', -1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 font-bold text-xs hover:bg-amber-100">-</button>
+                                        <span id="qty-telur-form" class="font-display font-bold text-sm w-4 text-center">0</span>
+                                        <button type="button" onclick="updateQty('telur', 1)" class="w-7 h-7 rounded-lg bg-cheese border border-cheese-deep font-bold text-xs hover:bg-cheese-dark">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metode Pembayaran: QRIS maupun COD -->
+                    <div class="border-t-2 border-dashed border-amber-200 pt-5">
+                        <h3 class="font-display text-lg font-bold text-cheese-deep mb-3">Metode Pembayaran</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Opsi QRIS -->
+                            <label id="label-pay-qris" class="cursor-pointer p-4 rounded-2xl border-2 border-cheese-deep bg-cheese-light transition flex flex-col justify-between">
+                                <div class="flex items-start gap-3">
+                                    <input type="radio" name="payment-method" value="QRIS" checked onchange="handlePaymentChange('QRIS')" class="mt-1 accent-cheese-deep">
+                                    <div>
+                                        <span class="font-bold text-sm text-cheese-deep flex items-center gap-1.5">
+                                            <i class="fa-solid fa-qrcode text-amber-600"></i> QRIS (Scan & Bayar)
+                                        </span>
+                                        <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                                            Bayar non-tunai instan via m-Banking atau e-Wallet (GoPay, OVO, DANA, ShopeePay). Kirim bukti transfer saat chat WA.
+                                        </p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Opsi COD -->
+                            <label id="label-pay-cod" class="cursor-pointer p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-amber-400 transition flex flex-col justify-between">
+                                <div class="flex items-start gap-3">
+                                    <input type="radio" name="payment-method" value="COD" onchange="handlePaymentChange('COD')" class="mt-1 accent-cheese-deep">
+                                    <div>
+                                        <span class="font-bold text-sm text-cheese-deep flex items-center gap-1.5">
+                                            <i class="fa-solid fa-hand-holding-dollar text-green-600"></i> COD (Bayar di Tempat)
+                                        </span>
+                                        <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                                            Bayar tunai langsung kepada kurir / penjual saat pesanan Mac & Chill tiba di alamat tujuanmu.
+                                        </p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Tampilan Barcode QRIS Didahulukan (Hanya muncul saat metode pembayaran QRIS dipilih) -->
+                    <div id="qris-barcode-section" class="border-t-2 border-dashed border-amber-200 pt-5">
+                        <div class="bg-cheese-light/90 rounded-2xl border-2 border-cheese-deep p-5 text-center space-y-3">
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-cheese text-cheese-deep px-3 py-1 rounded-full border border-cheese-deep">
+                                Barcode QRIS Pembayaran
+                            </span>
+                            <h4 class="font-display text-xl font-bold text-cheese-deep">Scan Barcode QRIS Mac & Chill</h4>
+
+                            <div class="bg-white p-3.5 rounded-2xl border-2 border-dashed border-cheese-deep inline-block">
+                                <img id="qris-image-display" src="fotoqris.jpeg">
+                            </div>
+
+                            <div>
+                                <button type="button" onclick="downloadQrisImage()" class="inline-flex items-center justify-center gap-2 bg-cheese hover:bg-cheese-dark text-cheese-deep font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border-2 border-cheese-deep shadow-sm transition">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Download Barcode QRIS</span>
+                                </button>
+                            </div>
+
+                            <p class="text-xs text-stone-600">
+                                Nominal yang perlu dibayarkan: <strong id="qris-amount-display" class="text-cheese-deep text-sm">Rp 20.000</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Total & Kirim ke Penjual 1 (Billy) lalu Nomor Kedua Penjual (Dennis) di Paling Akhir -->
+                    <div class="border-t-2 border-cheese-deep pt-5 space-y-4">
+                        <div class="flex justify-between items-center bg-cheese-light p-4 rounded-2xl border border-amber-300">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-stone-500 block">Total Tagihan Menu</span>
+                                <span class="text-[11px] text-stone-400">Metode: <strong id="selected-payment-label" class="text-cheese-deep">QRIS</strong></span>
+                            </div>
+                            <span id="form-order-total" class="font-display text-2xl sm:text-3xl font-bold text-cheese-deep">Rp 20.000</span>
+                        </div>
+
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-500 text-center">Pilih Penjual Tujuan WhatsApp (Pesan Otomatis Sesuai Porsi)</p>
+
+                        <!-- Tombol Penjual 1 (Billy) -->
+                        <button type="button" onclick="sendOrderToSeller('seller1')" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-4 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span id="btn-text-seller1">Kirim Ke Billy</span>
+                        </button>
+
+                        <!-- Nomor Kedua Penjual (Dennis) di Bagian Paling Akhir -->
+                        <button type="button" onclick="sendOrderToSeller('seller2')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-4 px-4 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span id="btn-text-seller2">Kirim Ke Dennis</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Panduan Order & Pembayaran -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-3xl border-4 border-cheese-deep p-5 sm:p-6 shadow-[6px_6px_0px_#F9B818] text-left space-y-4">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 px-3 py-1 rounded-full">
+                            Panduan Checkout
+                        </span>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-cheese-deep">Cara Pemesanan & Pembayaran</h3>
+
+                        <!-- Panduan QRIS (Muncul saat QRIS dipilih) -->
+                        <div id="qris-guide-box" class="bg-cheese-light/80 rounded-2xl p-4 border border-amber-300 space-y-2.5">
+                            <h4 class="font-display text-base font-bold text-cheese-deep flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-amber-600"></i> Tutorial Menggunakan QRIS & Order
+                            </h4>
+                            <ol class="text-xs sm:text-sm text-stone-700 space-y-2 list-decimal list-inside leading-relaxed">
+                                <li>Pastikan <strong>Nama Pemesan</strong>, <strong>Alamat Pengiriman</strong>, serta <strong>Jumlah Porsi & Add-On</strong> sudah sesuai.</li>
+                                <li>Buka aplikasi <em>m-Banking</em> atau <em>e-Wallet</em> (GoPay, OVO, DANA, ShopeePay, dll.), lalu pilih menu <strong>Scan QR / QRIS</strong>.</li>
+                                <li>Arahkan kamera ke barcode QRIS dan masukkan nominal sesuai <strong>Total Tagihan Menu</strong> (konfirmasi ongkir ke penjual).</li>
+                                <li>Selesaikan pembayaran dan simpan/screenshot <strong>bukti transfer</strong>.</li>
+                                <li>Kirim pesanan ke penjual lewat WhatsApp lalu lampirkan bukti bayar QRIS.</li>
+                            </ol>
+                        </div>
+
+                        <!-- Info COD -->
+                        <div class="bg-stone-50 rounded-2xl border border-amber-300 p-4 text-xs sm:text-sm text-stone-700">
+                            <h4 class="font-bold text-cheese-deep mb-1.5 flex items-center gap-2">
+                                <i class="fa-solid fa-truck text-amber-600"></i> Catatan Pembayaran COD
+                            </h4>
+                            <p class="leading-relaxed">
+                                Jika memilih <strong>COD</strong>, barcode QRIS disembunyikan dan siapkan uang pas sesuai total pesanan + ongkir saat kurir tiba. Pesanan tetap dikirim ke WhatsApp penjual untuk konfirmasi antrean.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ULASAN REVIEW CUSTOMER -->
+    <section id="testimoni" class="py-16 lg:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-100 px-3 py-1 rounded-full">Kata Mereka</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-cheese-deep mt-3">Ulasan Pelanggan Mac & Chill</h2>
+            </div>
+            <button type="button" onclick="toggleReviewForm()" class="self-start md:self-auto bg-cheese hover:bg-cheese-dark text-cheese-deep font-bold px-5 py-3 rounded-2xl border-2 border-cheese-deep shadow-sm transition text-sm flex items-center gap-2">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span>Tulis Ulasan Kamu</span>
+            </button>
+        </div>
+
+        <!-- Form Tambah Ulasan -->
+        <div id="review-form-box" class="hidden mb-10 bg-white p-6 rounded-3xl border-2 border-cheese-deep shadow-md">
+            <h3 class="font-display text-xl font-bold text-cheese-deep mb-4">Bagikan Pengalaman Makanmu</h3>
+            <form onsubmit="submitReview(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1">Nama / Username IG</label>
+                    <input type="text" id="rev-name" required placeholder="Contoh: Rina (@rinapkp)" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Rating</label>
+                    <select id="rev-rating" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                        <option value="5">5/5 - Mantap Banget!</option>
+                        <option value="4">4/5 - Enak & Creamy</option>
+                        <option value="3">3/5 - Cukup Enak</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold mb-1">Ulasan Kamu</label>
+                    <textarea id="rev-text" required rows="2" placeholder="Ceritakan soal saus keju, ayam krispi, atau add-on favoritmu..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                </div>
+                <div class="sm:col-span-2 flex justify-end gap-2">
+                    <button type="button" onclick="toggleReviewForm()" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Batal</button>
+                    <button type="submit" class="px-6 py-2 rounded-xl text-sm font-bold bg-cheese-deep text-white hover:bg-stone-800">Kirim Ulasan</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Area Scroll Ulasan Pelanggan agar tidak mendorong bagian FAQ terlalu jauh ke bawah -->
+        <div class="bg-cheese-light/70 p-4 sm:p-6 rounded-3xl border-2 border-amber-300 shadow-inner">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-amber-200 text-xs text-stone-600">
+                <span class="font-bold text-cheese-deep flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrows-up-down text-amber-600"></i> Scroll ke bawah untuk melihat ulasan &amp; reviewer lainnya
+                </span>
+                <span id="reviews-count-badge" class="font-bold bg-white text-cheese-deep px-3 py-1 rounded-full border border-amber-300"></span>
+            </div>
+            <div id="reviews-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-h-[430px] overflow-y-auto pr-2"></div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-16 bg-amber-100/60 border-t border-amber-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-white px-3 py-1 rounded-full border border-amber-300">Tanya Jawab</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-cheese-deep mt-3">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            </div>
+
+            <div id="faq-container" class="space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- BOTTOM CTA & FOOTER -->
+    <footer class="bg-cheese-deep text-white pt-16 pb-10 border-t-4 border-cheese">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cheese text-cheese-deep rounded-3xl p-8 sm:p-12 border-4 border-white/20 flex flex-col lg:flex-row items-center justify-between gap-6 mb-12 shadow-xl">
+                <div class="text-center lg:text-left">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold">Laper & Pengen yang Creamy?</h2>
+                    <p class="font-medium mt-1 text-cheese-deep/90">Pesan Mac & Chill sekarang sebelum kehabisan slot harian!</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" onclick="openCheckoutModal()" class="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-4 rounded-2xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Ke Form Pemesanan</span>
+                    </button>
+                    <a href="https://instagram.com/mac.nchil" target="_blank" rel="noopener" class="bg-cheese-deep hover:bg-stone-800 text-white font-bold px-7 py-4 rounded-2xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-brands fa-instagram text-xl text-cheese"></i>
+                        <span>Follow @mac.nchil</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-amber-100/70 border-t border-white/10 pt-8">
+                <div class="flex items-center gap-3">
+                    <img id="ui-photo-profil-footer" src="fotologo.jpeg" alt="Logo" class="w-9 h-9 rounded-full object-cover border border-cheese">
+                    <span class="font-display font-bold text-white text-lg">Mac & Chill</span>
+                </div>
+                <p>&copy; 2026 Mac & Chill (@mac.nchil). Creamy Mac & Crispy Chicken.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP / ORDER BUTTON -->
+    <button type="button" onclick="openCheckoutModal()" class="fixed bottom-5 right-5 z-40 bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition" title="Form Pemesanan & Pembayaran">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <!-- MODAL PANEL MENU ADMIN -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl border-4 border-cheese-deep max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-stone-200 pb-4 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-cheese flex items-center justify-center text-cheese-deep font-bold">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-cheese-deep">Menu Admin — Mac & Chill</h3>
+                        <p class="text-xs text-stone-500">Kelola <strong class="text-cheese-deep">Edit Foto</strong>, <strong class="text-cheese-deep">Order UI</strong>, harga & ulasan</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleAdminModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold">&times;</button>
+            </div>
+
+            <!-- Form Login Admin (PIN & Password) -->
+            <div id="admin-login-view" class="space-y-4">
+                <div class="bg-cheese-light p-4 rounded-2xl border border-amber-300 text-xs text-stone-700 space-y-1">
+                    <p class="font-bold text-cheese-deep">Verifikasi Keamanan Admin</p>
+                    <p>Masukkan PIN &amp; Password Admin sebelum membuka menu pengaturan.</p>
+                </div>
+                <form onsubmit="verifyAdminCredentials(event)" class="space-y-3">
+                    <div>
+                        <label for="admin-pin-input" class="block text-xs font-bold uppercase text-cheese-deep mb-1">PIN Admin</label>
+                        <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-cheese-deep">
+                    </div>
+                    <div>
+                        <label for="admin-password-input" class="block text-xs font-bold uppercase text-cheese-deep mb-1">Password Admin</label>
+                        <input type="password" id="admin-password-input" required placeholder="Masukkan Password Admin..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-cheese-deep">
+                    </div>
+                    <div class="pt-1 flex justify-end">
+                        <button type="submit" class="w-full sm:w-auto bg-cheese-deep text-white font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-stone-800 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-lock-open"></i>
+                            <span>Masuk ke Menu Admin</span>
+                        </button>
+                    </div>
+                </form>
+                <p id="admin-pin-error" class="text-xs font-semibold text-red-600 hidden">PIN atau Password salah! Silakan coba lagi.</p>
+            </div>
+
+            <!-- Dashboard Konten Admin (Tombol Kategori Ringkas Tanpa Memanjang ke Bawah) -->
+            <div id="admin-dashboard-view" class="hidden space-y-5">
+
+                <!-- Tombol Kategori Edit -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-cheese-light p-2 rounded-2xl border-2 border-cheese-deep" role="tablist" aria-label="Kategori Menu Admin">
+                    <button type="button" id="adm-tab-photo" onclick="switchAdminCategory('photo')" class="px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-cheese-deep text-white shadow-sm">
+                        <i class="fa-solid fa-images"></i>
+                        <span>Edit Foto</span>
+                    </button>
+                    <button type="button" id="adm-tab-order" onclick="switchAdminCategory('order')" class="px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-cheese-deep hover:bg-amber-100 border border-amber-200">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Order UI</span>
+                    </button>
+                    <button type="button" id="adm-tab-store" onclick="switchAdminCategory('store')" class="px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-cheese-deep hover:bg-amber-100 border border-amber-200">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Status Toko</span>
+                    </button>
+                    <button type="button" id="adm-tab-reviews" onclick="switchAdminCategory('reviews')" class="px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-cheese-deep hover:bg-amber-100 border border-amber-200">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Kelola Ulasan</span>
+                    </button>
+                    <button type="button" id="adm-tab-faq" onclick="switchAdminCategory('faq')" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-cheese-deep hover:bg-amber-100 border border-amber-200">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span>Edit FAQ</span>
+                    </button>
+                </div>
+
+                <!-- KATEGORI 1: EDIT FOTO -->
+                <div id="adm-panel-photo" class="bg-cheese-light p-4 sm:p-5 rounded-2xl border-2 border-cheese-deep space-y-4">
+                    <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                        <h4 class="font-display text-lg font-bold text-cheese-deep flex items-center gap-2">
+                            <i class="fa-solid fa-images text-amber-600"></i> Edit Foto
+                        </h4>
+                        <span class="text-[11px] font-bold bg-cheese text-cheese-deep px-2.5 py-0.5 rounded-full">Profil, Katalog & Add-On</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- 1. Foto Profil -->
+                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
+                            <span class="text-xs font-bold text-cheese-deep block">Foto Profil (Logo @mac.nchil)</span>
+                            <div class="flex items-center gap-2.5">
+                                <img id="adm-prev-profil" src="fotologo.jpeg" alt="Preview Profil" class="w-12 h-12 rounded-full object-cover border border-stone-300 flex-shrink-0">
+                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'profil')" class="text-[11px] w-full">
+                            </div>
+                            <input type="text" id="adm-url-profil" placeholder="URL / nama file Foto Profil" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs">
+                        </div>
+
+                        <!-- 2. Foto Katalog Makanan (Produk Utama) -->
+                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
+                            <span class="text-xs font-bold text-cheese-deep block">Katalog Makanan (Mac & Chill Box)</span>
+                            <div class="flex items-center gap-2.5">
+                                <img id="adm-prev-produk" src="fotomac.jpg" alt="Preview Katalog Makanan" class="w-12 h-12 rounded-lg object-cover border border-stone-300 flex-shrink-0">
+                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'produk')" class="text-[11px] w-full">
+                            </div>
+                            <input type="text" id="adm-url-produk" placeholder="URL / nama file Katalog Makanan" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs">
+                        </div>
+
+                        <!-- 3. Foto Add-On Sosis -->
+                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
+                            <span class="text-xs font-bold text-cheese-deep block">Add-On: Ekstra Sosis</span>
+                            <div class="flex items-center gap-2.5">
+                                <img id="adm-prev-sosis" src="fotososis.jpeg" class="w-12 h-12 rounded-lg object-cover border border-stone-300 flex-shrink-0">
+                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'sosis')" class="text-[11px] w-full">
+                            </div>
+                            <input type="text" id="adm-url-sosis" placeholder="URL / nama file Add-On Sosis" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs">
+                        </div>
+
+                        <!-- 4. Foto Add-On Telur Rebus -->
+                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
+                            <span class="text-xs font-bold text-cheese-deep block">Add-On: Telur Rebus</span>
+                            <div class="flex items-center gap-2.5">
+                                <img id="adm-prev-telur" src="fototelur.jpeg" alt="Preview Telur Rebus" class="w-12 h-12 rounded-lg object-cover border border-stone-300 flex-shrink-0">
+                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'telur')" class="text-[11px] w-full">
+                            </div>
+                            <input type="text" id="adm-url-telur" placeholder="URL / nama file Add-On Telur Rebus" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs">
+                        </div>
+
+                        <!-- 5. Poster Utama (Opsional) -->
+                        <div class="sm:col-span-2 bg-white p-3 rounded-xl border border-amber-200 space-y-2">
+                            <span class="text-xs font-bold text-cheese-deep block">Poster Hero (Opsional)</span>
+                            <div class="flex items-center gap-2.5">
+                                <img id="adm-prev-poster" src="fotoposter.jpeg" alt="Preview Poster" class="w-12 h-12 rounded-lg object-cover border border-stone-300 flex-shrink-0">
+                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'poster')" class="text-[11px] w-full">
+                            </div>
+                            <input type="text" id="adm-url-poster" placeholder="URL / nama file Poster Hero" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORI 2: ORDER UI (PENJUAL & QRIS) -->
+                <div id="adm-panel-order" class="hidden bg-amber-50 p-4 sm:p-5 rounded-2xl border-2 border-cheese-deep space-y-4">
+                    <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                        <h4 class="font-display text-lg font-bold text-cheese-deep flex items-center gap-2">
+                            <i class="fa-solid fa-receipt text-amber-600"></i> Order UI (Penjual & QRIS)
+                        </h4>
+                        <span class="text-[11px] font-bold bg-cheese text-cheese-deep px-2.5 py-0.5 rounded-full">Pengaturan Checkout</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Nama Penjual 1</label>
+                            <input type="text" id="adm-seller1-name" placeholder="Billy" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">No. WhatsApp Penjual 1 (628...)</label>
+                            <input type="text" id="adm-seller1-wa" placeholder="6281234567891" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Nama Penjual 2</label>
+                            <input type="text" id="adm-seller2-name" placeholder="Dennis" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">No. WhatsApp Penjual 2 (628...)</label>
+                            <input type="text" id="adm-seller2-wa" placeholder="6281234567892" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Edit Gambar QRIS di Order UI -->
+                    <div class="pt-2 border-t border-amber-200">
+                        <label class="block text-xs font-bold mb-1.5">Gambar QRIS (Upload File Gambar atau Masukkan URL / Path)</label>
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                            <img id="adm-qris-preview" src="fotoqris.jpeg">
+                            <div class="flex-1 w-full space-y-2">
+                                <input type="file" id="adm-qris-file" accept="image/*" onchange="handleQrisFileUpload(event)" class="block w-full text-xs text-stone-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cheese file:text-cheese-deep hover:file:bg-cheese-dark">
+                                <input type="text" id="adm-qris-url" placeholder="Atau masukkan link / nama file gambar QRIS (contoh: qris-macnchil.jpg)" class="w-full px-3 py-1.5 rounded-xl border border-stone-300 text-xs bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORI 3: STATUS TOKO (TERMASUK HARGA & KEAMANAN) -->
+                <div id="adm-panel-store" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cheese-light p-4 sm:p-5 rounded-2xl border-2 border-cheese-deep">
+                    <div class="sm:col-span-2 flex items-center justify-between border-b border-amber-200 pb-2">
+                        <h4 class="font-display text-lg font-bold text-cheese-deep flex items-center gap-2">
+                            <i class="fa-solid fa-store text-amber-600"></i> Status Toko
+                        </h4>
+                        <span class="text-[11px] font-bold bg-cheese text-cheese-deep px-2.5 py-0.5 rounded-full">Operasional & Harga</span>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold mb-1">Status Toko</label>
+                        <select id="adm-status" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                            <option value="open">Open Order (Buka)</option>
+                            <option value="closed">Sold Out / Tutup Sementara</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Harga Menu Utama (Rp)</label>
+                        <input type="number" id="adm-price-main" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Harga Add-On Sosis (Rp)</label>
+                        <input type="number" id="adm-price-sosis" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Harga Add-On Telur Rebus (Rp)</label>
+                        <input type="number" id="adm-price-telur" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+                    </div>
+                    <!-- Keamanan Admin: Edit PIN & Password -->
+                    <div class="sm:col-span-2 bg-white p-3.5 rounded-xl border-2 border-amber-200 space-y-3">
+                        <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wide text-cheese-deep flex items-center gap-1.5">
+                                <i class="fa-solid fa-key text-amber-600"></i> Edit PIN &amp; Password Admin
+                            </span>
+                            <span class="text-[11px] text-stone-500">Dipakai saat login Menu Admin</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="adm-edit-pin" class="block text-xs font-bold mb-1 text-cheese-deep">PIN Admin Baru</label>
+                                <input type="text" id="adm-edit-pin" inputmode="numeric" maxlength="12" placeholder="Default: 1234" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">
+                            </div>
+                            <div>
+                                <label for="adm-new-password" class="block text-xs font-bold mb-1 text-cheese-deep">Password Admin Baru</label>
+                                <input type="text" id="adm-new-password" placeholder="Default: macnchill123" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KATEGORI 4: KELOLA & EDIT ULASAN PELANGGAN -->
+                <div id="adm-panel-reviews" class="hidden bg-cheese-light p-4 sm:p-5 rounded-2xl border-2 border-cheese-deep space-y-4">
+                    <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                        <h4 class="font-display text-lg font-bold text-cheese-deep flex items-center gap-2">
+                            <i class="fa-solid fa-comments text-amber-600"></i> Kelola &amp; Edit Ulasan Pelanggan
+                        </h4>
+                        <span class="text-[11px] font-bold bg-cheese text-cheese-deep px-2.5 py-0.5 rounded-full">Edit &amp; Moderasi Testimoni</span>
+                    </div>
+
+                    <!-- Form Tambah Ulasan Baru dari Admin -->
+                    <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-2.5">
+                        <span class="text-xs font-bold text-cheese-deep block">Tambah Ulasan Baru</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <input type="text" id="adm-new-rev-name" placeholder="Nama / @username" class="sm:col-span-2 px-3 py-2 rounded-lg border border-stone-300 text-xs bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">
+                            <select id="adm-new-rev-rating" class="px-2.5 py-2 rounded-lg border border-stone-300 text-xs bg-white focus:outline-none focus:border-cheese-deep">
+                                <option value="5">5 ★ (Mantap)</option>
+                                <option value="4">4 ★ (Enak)</option>
+                                <option value="3">3 ★ (Cukup)</option>
+                                <option value="2">2 ★ (Kurang)</option>
+                                <option value="1">1 ★ (Buruk)</option>
+                            </select>
+                        </div>
+                        <textarea id="adm-new-rev-text" rows="2" placeholder="Tulis isi ulasan pelanggan..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs bg-cheese-light/30 focus:outline-none focus:border-cheese-deep"></textarea>
+                        <div class="flex justify-end">
+                            <button type="button" onclick="addReviewItem()" class="px-4 py-2 rounded-xl bg-cheese hover:bg-cheese-dark text-cheese-deep border border-cheese-deep text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Tambah Ulasan</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Ulasan yang Bisa Diedit / Dihapus -->
+                    <div id="admin-reviews-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- KATEGORI 5: EDIT FAQ -->
+                <div id="adm-panel-faq" class="hidden bg-cheese-light p-4 sm:p-5 rounded-2xl border-2 border-cheese-deep space-y-4">
+                    <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                        <h4 class="font-display text-lg font-bold text-cheese-deep flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-amber-600"></i> Edit FAQ
+                        </h4>
+                        <span class="text-[11px] font-bold bg-cheese text-cheese-deep px-2.5 py-0.5 rounded-full">Pertanyaan & Jawaban</span>
+                    </div>
+
+                    <!-- Form Tambah Item FAQ Baru -->
+                    <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-2.5">
+                        <span class="text-xs font-bold text-cheese-deep block">Tambah FAQ Baru</span>
+                        <input type="text" id="adm-new-faq-q" placeholder="Tulis pertanyaan baru (contoh: Apakah bisa request ekstra keju?)" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">
+                        <textarea id="adm-new-faq-a" rows="2" placeholder="Tulis jawaban lengkap untuk pertanyaan tersebut..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-cheese-light/30 focus:outline-none focus:border-cheese-deep"></textarea>
+                        <div class="flex justify-end">
+                            <button type="button" onclick="addFaqItem()" class="px-4 py-2 rounded-xl bg-cheese hover:bg-cheese-dark text-cheese-deep border border-cheese-deep text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Tambah ke FAQ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Daftar FAQ yang Bisa Diedit / Dihapus -->
+                    <div id="admin-faq-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t border-stone-200">
+                    <button type="button" onclick="resetDefaultData()" class="text-xs text-red-600 hover:underline font-semibold">Reset ke Pengaturan Awal</button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="toggleAdminModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-semibold">Tutup</button>
+                        <button type="button" onclick="saveAdminSettings()" class="px-6 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold">Simpan Perubahan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const defaultQrisImage = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+CiAgPHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjNEEyNTExIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRBMjUxMSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgPHJlY3QgeD0iMzQiIHk9IjM0IiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjNEEyNTExIi8+CiAgPHJlY3QgeD0iMTY0IiB5PSIyMCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNEEyNTExIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8cmVjdCB4PSIxNzgiIHk9IjM0IiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjNEEyNTExIi8+CiAgPHJlY3QgeD0iMjAiIHk9IjE2NCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNEEyNTExIiBzdHJva2Utd2lkdGg9IjgiLz4KICA8cmVjdCB4PSIzNCIgeT0iMTc4IiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjNEEyNTExIi8+CiAgPHJlY3QgeD0iOTIiIHk9IjI0IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSIxMTYiIHk9IjI0IiB3aWR0aD0iMTIiIGhlaWdodD0iMjQiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSIxNDAiIHk9IjM2IiB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSI5MiIgeT0iNDgiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzRBMjUxMSIvPgogIDxyZWN0IHg9IjI0IiB5PSI5MiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNEEyNTExIi8+CiAgPHJlY3QgeD0iNTIiIHk9IjkyIiB3aWR0aD0iMjQiIGhlaWdodD0iMTIiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSI4OCIgeT0iODgiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEwIiBmaWxsPSIjRkZGOUU2IiBzdHJva2U9IiNGOUI4MTgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDx0ZXh0IHg9IjEyMCIgeT0iMTE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiM0QTI1MTEiPk1BQyAmIENISUxMPC90ZXh0PgogIDx0ZXh0IHg9IjEyMCIgeT0iMTM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNCNDUzMDkiPlFSSVMgREVNTzwvdGV4dD4KICA8cmVjdCB4PSIxNjQiIHk9IjkyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSIxOTIiIHk9IjEwNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNEEyNTExIi8+CiAgPHJlY3QgeD0iMTY4IiB5PSIxMjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzRBMjUxMSIvPgogIDxyZWN0IHg9IjIwMCIgeT0iMTMyIiB3aWR0aD0iMTYiIGhlaWdodD0iMjAiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSI5MiIgeT0iMTY0IiB3aWR0aD0iMTYiIGhlaWdodD0iMjAiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSIxMjAiIHk9IjE2OCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNEEyNTExIi8+CiAgPHJlY3QgeD0iMTA0IiB5PSIxOTYiIHdpZHRoPSIzMiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzRBMjUxMSIvPgogIDxyZWN0IHg9IjE2NCIgeT0iMTY4IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiM0QTI1MTEiLz4KICA8cmVjdCB4PSIxOTYiIHk9IjE3NiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEyIiBmaWxsPSIjNEEyNTExIi8+CiAgPHJlY3QgeD0iMTY4IiB5PSIyMDAiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzRBMjUxMSIvPgo8L3N2Zz4=";
+
+        const defaultData = {
+            auth: {
+                pin: "1234",
+                password: "macnchill123"
+            },
+            status: "open",
+            photos: {
+                profil: "foto4-profil.jpg",
+                produk: "foto5-produk.jpg",
+                sosis: "foto2-sosis.jpg",
+                telur: "foto3-telur.jpg",
+                poster: "foto1-poster.jpg"
+            },
+            orderUI: {
+                seller1Name: "Billy",
+                seller1Wa: "6281234567891",
+                seller2Name: "Dennis",
+                seller2Wa: "6281234567892",
+                qrisImage: defaultQrisImage
+            },
+            prices: {
+                main: 20000,
+                sosis: 4000,
+                telur: 3000
+            },
+            reviews: [
+                {
+                    name: "Dinda Aulia",
+                    rating: 5,
+                    text: "Saus kejunya beneran creamy dan nggak pelit! Ditambah ayam krispi plus saus BBQ-nya juara banget sih."
+                },
+                {
+                    name: "Rizky Pratama",
+                    rating: 5,
+                    text: "Pesen pakai add-on sosis sama telur rebus ternyata kenyang banget! Pengantaran di Pangkal Pinang juga cepet."
+                },
+                {
+                    name: "Salsa Nabila (@salsanbl)",
+                    rating: 5,
+                    text: "Udah repeat order ke-3 kalinya lewat @mac.nchil. Ayamnya masih crispy pas nyampe rumah, mantap!"
+                }
+            ],
+            faqs: [
+                {
+                    q: "Apakah Mac & Chill halal?",
+                    a: "Ya, 100% Halal. Seluruh bahan mulai dari ayam fillet, sosis, telur, makaroni, hingga saus keju dan BBQ menggunakan bahan bersertifikat halal."
+                },
+                {
+                    q: "Area mana saja yang terjangkau pengiriman?",
+                    a: "Kami melayani pengiriman ke seluruh wilayah Pangkal Pinang dan sekitarnya melalui kurir instan/lokal."
+                },
+                {
+                    q: "Apakah bisa request saus dipisah?",
+                    a: "Bisa banget! Tuliskan saja di kolom catatan saat mengisi Form Pemesanan & Pembayaran atau infokan langsung ke penjual di WhatsApp."
+                },
+                {
+                    q: "Bagaimana cara pemesanan untuk acara atau porsi banyak?",
+                    a: "Untuk pemesanan dalam jumlah banyak (acara/kumpul bareng), silakan kirim pesanan lewat form dan hubungi Billy atau Dennis minimal H-1 agar pesanan bisa disiapkan tepat waktu."
+                }
+            ]
+        };
+
+        let appData = JSON.parse(localStorage.getItem('macAndChillDataV4')) || defaultData;
+        if (!appData.orderUI) {
+            appData.orderUI = defaultData.orderUI;
+        }
+        if (!appData.photos) {
+            appData.photos = defaultData.photos;
+        }
+
+        let cart = { main: 1, sosis: 0, telur: 0 };
+        let selectedPayment = "QRIS";
+        let tempQrisImage = appData.orderUI.qrisImage;
+        let tempPhotos = { ...appData.photos };
+
+        function formatRupiah(num) {
+            return "Rp " + Number(num).toLocaleString('id-ID');
+        }
+
+        function updateBodyScrollLock() {
+            const checkoutOpen = !document.getElementById('checkout-modal').classList.contains('hidden');
+            const adminOpen = !document.getElementById('admin-modal').classList.contains('hidden');
+            document.body.classList.toggle('overflow-hidden', checkoutOpen || adminOpen);
+        }
+
+        function openCheckoutModal() {
+            syncQuantitiesAndTotals();
+            updatePaymentVisibility();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            updateBodyScrollLock();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            updateBodyScrollLock();
+        }
+
+        function handleCheckoutBackdropClick(event) {
+            if (event.target === document.getElementById('checkout-modal')) {
+                closeCheckoutModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const checkoutModal = document.getElementById('checkout-modal');
+                const adminModal = document.getElementById('admin-modal');
+                if (!checkoutModal.classList.contains('hidden')) {
+                    closeCheckoutModal();
+                } else if (!adminModal.classList.contains('hidden')) {
+                    toggleAdminModal();
+                }
+            }
+        });
+
+        function updatePaymentVisibility() {
+            const isQris = selectedPayment === 'QRIS';
+            const qrisBarcodeSection = document.getElementById('qris-barcode-section');
+            const qrisGuideBox = document.getElementById('qris-guide-box');
+
+            if (qrisBarcodeSection) {
+                qrisBarcodeSection.classList.toggle('hidden', !isQris);
+            }
+            if (qrisGuideBox) {
+                qrisGuideBox.classList.toggle('hidden', !isQris);
+            }
+        }
+
+        function handlePaymentChange(method) {
+            selectedPayment = method;
+            document.getElementById('selected-payment-label').innerText = method;
+
+            const labelQris = document.getElementById('label-pay-qris');
+            const labelCod = document.getElementById('label-pay-cod');
+
+            if (method === 'QRIS') {
+                labelQris.className = "cursor-pointer p-4 rounded-2xl border-2 border-cheese-deep bg-cheese-light transition flex flex-col justify-between";
+                labelCod.className = "cursor-pointer p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-amber-400 transition flex flex-col justify-between";
+            } else {
+                labelCod.className = "cursor-pointer p-4 rounded-2xl border-2 border-cheese-deep bg-cheese-light transition flex flex-col justify-between";
+                labelQris.className = "cursor-pointer p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-amber-400 transition flex flex-col justify-between";
+            }
+
+            updatePaymentVisibility();
+        }
+
+        function renderApp() {
+            // Update Foto Profil, Katalog Makanan, Add-On & Poster
+            const photos = appData.photos || defaultData.photos;
+            document.getElementById('ui-photo-profil-nav').src = photos.profil || defaultData.photos.profil;
+            document.getElementById('ui-photo-profil-footer').src = photos.profil || defaultData.photos.profil;
+            document.getElementById('ui-photo-produk').src = photos.produk || defaultData.photos.produk;
+            document.getElementById('ui-photo-sosis').src = photos.sosis || defaultData.photos.sosis;
+            document.getElementById('ui-photo-telur').src = photos.telur || defaultData.photos.telur;
+            document.getElementById('ui-photo-poster').src = photos.poster || defaultData.photos.poster;
+
+            // Update Harga Satuan
+            document.getElementById('display-main-price').innerText = formatRupiah(appData.prices.main);
+            document.getElementById('display-sosis-price').innerText = "+ " + formatRupiah(appData.prices.sosis);
+            document.getElementById('display-telur-price').innerText = "+ " + formatRupiah(appData.prices.telur);
+
+            document.getElementById('form-unit-main').innerText = formatRupiah(appData.prices.main) + " / porsi";
+            document.getElementById('form-unit-sosis').innerText = "+ " + formatRupiah(appData.prices.sosis);
+            document.getElementById('form-unit-telur').innerText = "+ " + formatRupiah(appData.prices.telur);
+
+            // Update Nama Penjual & Gambar QRIS dari Order UI
+            document.getElementById('btn-text-seller1').innerText = "Kirim Ke " + (appData.orderUI.seller1Name || "Billy");
+            document.getElementById('btn-text-seller2').innerText = "Kirim Ke " + (appData.orderUI.seller2Name || "Dennis");
+            document.getElementById('qris-image-display').src = appData.orderUI.qrisImage || defaultQrisImage;
+
+            // Update Status Toko
+            const dot = document.getElementById('store-status-dot');
+            const statusText = document.getElementById('store-status-text');
+            if (appData.status === 'open') {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse";
+                statusText.innerText = "Open Order • Pangkal Pinang & Sekitarnya";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
+                statusText.innerText = "Sold Out / Tutup Sementara";
+            }
+
+            // Render Ulasan Pelanggan dalam wadah scroll ringkas
+            const revContainer = document.getElementById('reviews-container');
+            const revBadge = document.getElementById('reviews-count-badge');
+            const reviewsList = Array.isArray(appData.reviews) ? appData.reviews : [];
+            if (revBadge) {
+                revBadge.innerText = `${reviewsList.length} Ulasan`;
+            }
+            if (reviewsList.length === 0) {
+                revContainer.innerHTML = `<div class="col-span-full bg-white p-6 rounded-2xl border-2 border-amber-200 text-center text-sm text-stone-500">Belum ada ulasan pelanggan. Jadilah yang pertama menulis ulasan!</div>`;
+            } else {
+                revContainer.innerHTML = reviewsList.map(r => {
+                    const stars = Math.min(5, Math.max(1, parseInt(r.rating) || 5));
+                    return `
+                    <div class="bg-white p-5 rounded-3xl border-2 border-amber-200 shadow-sm flex flex-col justify-between hover:border-cheese transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <div class="text-amber-400 text-sm">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
+                                <span class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">${stars}/5</span>
+                            </div>
+                            <p class="text-stone-700 text-sm leading-relaxed mb-4">"${r.text}"</p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-3 border-t border-stone-100">
+                            <div class="w-9 h-9 rounded-full bg-cheese text-cheese-deep font-display font-bold flex items-center justify-center text-sm flex-shrink-0">
+                                ${String(r.name || '?').charAt(0).toUpperCase()}
+                            </div>
+                            <span class="font-bold text-sm text-cheese-deep truncate">${r.name}</span>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+            }
+
+            // Render FAQ
+            const faqContainer = document.getElementById('faq-container');
+            faqContainer.innerHTML = appData.faqs.map((item, idx) => `
+                <details class="group bg-white rounded-2xl border-2 border-amber-200 p-5 open:border-cheese-deep transition" ${idx === 0 ? 'open' : ''}>
+                    <summary class="flex justify-between items-center font-bold text-cheese-deep cursor-pointer list-none text-sm sm:text-base">
+                        <span>${item.q}</span>
+                        <span class="transition group-open:rotate-180 text-amber-600"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-stone-600 text-sm mt-3 leading-relaxed border-t border-stone-100 pt-3">${item.a}</p>
+                </details>
+            `).join('');
+
+            syncQuantitiesAndTotals();
+            updatePaymentVisibility();
+        }
+
+        function updateQty(item, change) {
+            if (item === 'main') {
+                cart.main = Math.max(1, cart.main + change);
+            } else if (item === 'sosis') {
+                cart.sosis = Math.max(0, cart.sosis + change);
+            } else if (item === 'telur') {
+                cart.telur = Math.max(0, cart.telur + change);
+            }
+            syncQuantitiesAndTotals();
+        }
+
+        function syncQuantitiesAndTotals() {
+            ['main', 'sosis', 'telur'].forEach(key => {
+                const elCard = document.getElementById(`qty-${key}-card`);
+                const elForm = document.getElementById(`qty-${key}-form`);
+                const elSumQty = document.getElementById(`sum-qty-${key}`);
+                if (elCard) elCard.innerText = cart[key];
+                if (elForm) elForm.innerText = cart[key];
+                if (elSumQty) elSumQty.innerText = cart[key];
+            });
+
+            const subMain = cart.main * appData.prices.main;
+            const subSosis = cart.sosis * appData.prices.sosis;
+            const subTelur = cart.telur * appData.prices.telur;
+            const total = subMain + subSosis + subTelur;
+
+            document.getElementById('sum-sub-main').innerText = formatRupiah(subMain);
+            document.getElementById('sum-sub-sosis').innerText = formatRupiah(subSosis);
+            document.getElementById('sum-sub-telur').innerText = formatRupiah(subTelur);
+
+            document.getElementById('card-order-total').innerText = formatRupiah(total);
+            document.getElementById('form-order-total').innerText = formatRupiah(total);
+            document.getElementById('qris-amount-display').innerText = formatRupiah(total);
+        }
+
+        function buildWhatsAppOrderMessage(sellerKey, customerData) {
+            const { name, phone, address } = customerData;
+            const sellerName = sellerKey === 'seller1'
+                ? (appData.orderUI.seller1Name || "Billy")
+                : (appData.orderUI.seller2Name || "Dennis");
+
+            const qtyMain = Number(cart.main) || 0;
+            const qtySosis = Number(cart.sosis) || 0;
+            const qtyTelur = Number(cart.telur) || 0;
+
+            const subMain = qtyMain * appData.prices.main;
+            const subSosis = qtySosis * appData.prices.sosis;
+            const subTelur = qtyTelur * appData.prices.telur;
+            const totalAddonQty = qtySosis + qtyTelur;
+            const totalAddonAmount = subSosis + subTelur;
+            const total = subMain + totalAddonAmount;
+
+            const lines = [
+                `Halo *${sellerName}* (Penjual *Mac & Chill* @mac.nchil)!`,
+                `Saya ingin membuat pesanan baru dengan detail berikut:`,
+                ``,
+                `*Data Pembeli*`,
+                `• Nama: ${name}`,
+                ...(phone ? [`• No. HP/WA: ${phone}`] : []),
+                `• Alamat Pengiriman: ${address}`,
+                ``,
+                `*Jumlah Porsi Mac & Chill dan Add-On*`,
+                `• Mac & Chill Box: ${qtyMain} porsi (${formatRupiah(appData.prices.main)}/porsi) = *${formatRupiah(subMain)}*`,
+                ...(qtySosis > 0
+                    ? [`• Add-On Sosis: +${qtySosis}x (${formatRupiah(appData.prices.sosis)}/pcs) = *${formatRupiah(subSosis)}*`]
+                    : [`• Add-On Sosis: - (0x)`]),
+                ...(qtyTelur > 0
+                    ? [`• Add-On Telur Rebus: +${qtyTelur}x (${formatRupiah(appData.prices.telur)}/pcs) = *${formatRupiah(subTelur)}*`]
+                    : [`• Add-On Telur Rebus: - (0x)`]),
+                `• Total Item Add-On: ${totalAddonQty} item (${formatRupiah(totalAddonAmount)})`,
+                ``,
+                `*Ringkasan Pembayaran*`,
+                `• Total Tagihan Menu: *${formatRupiah(total)}*`,
+                `• Metode Pembayaran: *${selectedPayment}*`,
+                ``
+            ];
+
+            if (selectedPayment === "QRIS") {
+                lines.push(
+                    `Saya sudah memilih metode *QRIS* sesuai total *${formatRupiah(total)}* dan akan mengirimkan bukti scan/transfer di chat ini. Mohon info ongkir & konfirmasi pesanannya ya kak. Terima kasih!`
+                );
+            } else {
+                lines.push(
+                    `Saya memilih metode *COD (Bayar di Tempat)* untuk total pesanan *${formatRupiah(total)}*. Mohon info ongkir & estimasi pengirimannya ya kak. Terima kasih!`
+                );
+            }
+
+            return lines.join("\n");
+        }
+
+        function sendOrderToSeller(sellerKey) {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name) {
+                alert("Silakan isi Nama Pemesan terlebih dahulu.");
+                document.getElementById('cust-name').focus();
+                return;
+            }
+            if (!address) {
+                alert("Silakan isi Alamat Pengiriman terlebih dahulu.");
+                document.getElementById('cust-address').focus();
+                return;
+            }
+
+            const sellerWa = sellerKey === 'seller1'
+                ? appData.orderUI.seller1Wa
+                : appData.orderUI.seller2Wa;
+
+            const cleanWa = (sellerWa || "").replace(/[^0-9]/g, '');
+            if (!cleanWa) {
+                alert("Nomor WhatsApp penjual belum diatur di Menu Admin.");
+                return;
+            }
+
+            const rawMessage = buildWhatsAppOrderMessage(sellerKey, { name, phone, address });
+            const encodedMessage = encodeURIComponent(rawMessage);
+            const waUrl = `https://wa.me/${cleanWa}?text=${encodedMessage}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function toggleReviewForm() {
+            document.getElementById('review-form-box').classList.toggle('hidden');
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('rev-name').value.trim();
+            const rating = parseInt(document.getElementById('rev-rating').value);
+            const text = document.getElementById('rev-text').value.trim();
+
+            appData.reviews.unshift({ name, rating, text });
+            if (Array.isArray(appData.reviews)) {
+                appData.reviews = appData.reviews
+                    .map(item => ({
+                        name: String(item.name || '').trim(),
+                        rating: Math.min(5, Math.max(1, parseInt(item.rating) || 5)),
+                        text: String(item.text || '').trim()
+                    }))
+                    .filter(item => item.name && item.text);
+            }
+            if (Array.isArray(appData.faqs)) {
+                appData.faqs = appData.faqs
+                    .map(item => ({ q: String(item.q || '').trim(), a: String(item.a || '').trim() }))
+                    .filter(item => item.q && item.a);
+            }
+            localStorage.setItem('macAndChillDataV4', JSON.stringify(appData));
+            
+            e.target.reset();
+            toggleReviewForm();
+            renderApp();
+        }
+
+        function toggleAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.toggle('hidden');
+            updateBodyScrollLock();
+        }
+
+        function downloadQrisImage() {
+            const qrisSrc = (appData.orderUI && appData.orderUI.qrisImage) || document.getElementById('qris-image-display').src || defaultQrisImage;
+            const link = document.createElement('a');
+            link.href = qrisSrc;
+            if (qrisSrc.startsWith('data:image/svg+xml')) {
+                link.download = 'qris-mac-and-chill.svg';
+            } else if (qrisSrc.startsWith('data:image/png')) {
+                link.download = 'qris-mac-and-chill.png';
+            } else {
+                link.download = 'qris-mac-and-chill.jpg';
+            }
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function verifyAdminCredentials(e) {
+            if (e) e.preventDefault();
+            if (!appData.auth) {
+                appData.auth = { ...defaultData.auth };
+            }
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            const password = document.getElementById('admin-password-input').value;
+            const validPin = appData.auth.pin || defaultData.auth.pin;
+            const validPassword = appData.auth.password || defaultData.auth.password;
+
+            if (pin === validPin && password === validPassword) {
+                document.getElementById('admin-pin-error').classList.add('hidden');
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-password-input').value = '';
+                loadAdminValues();
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        }
+
+        function handlePhotoUpload(e, key) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                tempPhotos[key] = evt.target.result;
+                document.getElementById(`adm-prev-${key}`).src = tempPhotos[key];
+                document.getElementById(`adm-url-${key}`).value = "[Gambar diunggah dari perangkat]";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleQrisFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                tempQrisImage = evt.target.result;
+                document.getElementById('adm-qris-preview').src = tempQrisImage;
+                document.getElementById('adm-qris-url').value = "[Gambar diunggah dari perangkat]";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        let activeAdminCategory = 'photo';
+
+        function switchAdminCategory(category) {
+            activeAdminCategory = category;
+            const categories = ['photo', 'order', 'store', 'reviews', 'faq'];
+            categories.forEach(cat => {
+                const tab = document.getElementById(`adm-tab-${cat}`);
+                const panel = document.getElementById(`adm-panel-${cat}`);
+                const isActive = cat === category;
+                if (tab) {
+                    tab.className = isActive
+                        ? "px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-cheese-deep text-white shadow-sm"
+                        : "px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white text-cheese-deep hover:bg-amber-100 border border-amber-200";
+                }
+                if (panel) {
+                    panel.classList.toggle('hidden', !isActive);
+                }
+            });
+        }
+
+        function loadAdminValues() {
+            switchAdminCategory(activeAdminCategory || 'photo');
+            tempPhotos = { ...defaultData.photos, ...(appData.photos || {}) };
+            ['profil', 'produk', 'sosis', 'telur', 'poster'].forEach(key => {
+                document.getElementById(`adm-prev-${key}`).src = tempPhotos[key];
+                document.getElementById(`adm-url-${key}`).value = tempPhotos[key].startsWith("data:") ? "" : tempPhotos[key];
+            });
+
+            document.getElementById('adm-seller1-name').value = appData.orderUI.seller1Name || "Billy";
+            document.getElementById('adm-seller1-wa').value = appData.orderUI.seller1Wa || "";
+            document.getElementById('adm-seller2-name').value = appData.orderUI.seller2Name || "Dennis";
+            document.getElementById('adm-seller2-wa').value = appData.orderUI.seller2Wa || "";
+
+            tempQrisImage = appData.orderUI.qrisImage || defaultQrisImage;
+            document.getElementById('adm-qris-preview').src = tempQrisImage;
+            document.getElementById('adm-qris-url').value = tempQrisImage.startsWith("data:") ? "" : tempQrisImage;
+
+            if (!appData.auth) appData.auth = { ...defaultData.auth };
+            document.getElementById('adm-edit-pin').value = appData.auth.pin || defaultData.auth.pin;
+            document.getElementById('adm-new-password').value = appData.auth.password || defaultData.auth.password;
+            document.getElementById('adm-status').value = appData.status;
+            document.getElementById('adm-price-main').value = appData.prices.main;
+            document.getElementById('adm-price-sosis').value = appData.prices.sosis;
+            document.getElementById('adm-price-telur').value = appData.prices.telur;
+
+            renderAdminFaqList();
+            renderAdminReviewsList();
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function renderAdminFaqList() {
+            if (!Array.isArray(appData.faqs)) {
+                appData.faqs = JSON.parse(JSON.stringify(defaultData.faqs));
+            }
+            const faqList = document.getElementById('admin-faq-list');
+            if (!faqList) return;
+
+            if (appData.faqs.length === 0) {
+                faqList.innerHTML = `<div class="bg-white p-3 rounded-xl border border-amber-200 text-xs text-stone-500 text-center">Belum ada item FAQ. Tambahkan pertanyaan baru di atas.</div>`;
+                return;
+            }
+
+            faqList.innerHTML = appData.faqs.map((item, idx) => `
+                <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-cheese-deep">FAQ #${idx + 1}</span>
+                        <button type="button" onclick="deleteFaqItem(${idx})" class="text-red-600 hover:text-red-800 font-bold px-2 py-0.5 rounded hover:bg-red-50">Hapus</button>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-0.5">Pertanyaan</label>
+                        <input type="text" value="${escapeHtmlAttr(item.q)}" oninput="updateFaqField(${idx}, 'q', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-0.5">Jawaban</label>
+                        <textarea rows="2" oninput="updateFaqField(${idx}, 'a', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">${escapeHtmlAttr(item.a)}</textarea>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addFaqItem() {
+            const qInput = document.getElementById('adm-new-faq-q');
+            const aInput = document.getElementById('adm-new-faq-a');
+            const q = qInput.value.trim();
+            const a = aInput.value.trim();
+
+            if (!q || !a) {
+                alert("Silakan isi pertanyaan dan jawaban FAQ terlebih dahulu.");
+                if (!q) qInput.focus();
+                else aInput.focus();
+                return;
+            }
+
+            if (!Array.isArray(appData.faqs)) {
+                appData.faqs = [];
+            }
+            appData.faqs.push({ q, a });
+            qInput.value = '';
+            aInput.value = '';
+            renderAdminFaqList();
+            renderApp();
+        }
+
+        function updateFaqField(index, field, value) {
+            if (!Array.isArray(appData.faqs) || !appData.faqs[index]) return;
+            appData.faqs[index][field] = value;
+            renderApp();
+        }
+
+        function deleteFaqItem(index) {
+            if (!Array.isArray(appData.faqs)) return;
+            appData.faqs.splice(index, 1);
+            renderAdminFaqList();
+            renderApp();
+        }
+
+        function renderAdminReviewsList() {
+            if (!Array.isArray(appData.reviews)) {
+                appData.reviews = JSON.parse(JSON.stringify(defaultData.reviews));
+            }
+            const list = document.getElementById('admin-reviews-list');
+            if (!list) return;
+
+            if (appData.reviews.length === 0) {
+                list.innerHTML = `<div class="bg-white p-3 rounded-xl border border-amber-200 text-xs text-stone-500 text-center">Belum ada ulasan pelanggan. Tambahkan ulasan baru di atas.</div>`;
+                return;
+            }
+
+            list.innerHTML = appData.reviews.map((r, i) => {
+                const ratingVal = Math.min(5, Math.max(1, parseInt(r.rating) || 5));
+                return `
+                <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-cheese-deep">Ulasan #${i + 1}</span>
+                        <button type="button" onclick="deleteReview(${i})" class="text-red-600 hover:text-red-800 font-bold px-2 py-0.5 rounded hover:bg-red-50">Hapus</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-stone-600 mb-0.5">Nama / Username</label>
+                            <input type="text" value="${escapeHtmlAttr(r.name)}" oninput="updateReviewField(${i}, 'name', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-600 mb-0.5">Rating</label>
+                            <select onchange="updateReviewField(${i}, 'rating', parseInt(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-stone-300 text-xs bg-white focus:outline-none focus:border-cheese-deep">
+                                <option value="5" ${ratingVal === 5 ? 'selected' : ''}>5 ★</option>
+                                <option value="4" ${ratingVal === 4 ? 'selected' : ''}>4 ★</option>
+                                <option value="3" ${ratingVal === 3 ? 'selected' : ''}>3 ★</option>
+                                <option value="2" ${ratingVal === 2 ? 'selected' : ''}>2 ★</option>
+                                <option value="1" ${ratingVal === 1 ? 'selected' : ''}>1 ★</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-0.5">Isi Ulasan</label>
+                        <textarea rows="2" oninput="updateReviewField(${i}, 'text', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-cheese-light/30 focus:outline-none focus:border-cheese-deep">${escapeHtmlAttr(r.text)}</textarea>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function addReviewItem() {
+            const nameInput = document.getElementById('adm-new-rev-name');
+            const ratingInput = document.getElementById('adm-new-rev-rating');
+            const textInput = document.getElementById('adm-new-rev-text');
+
+            const name = nameInput.value.trim();
+            const rating = Math.min(5, Math.max(1, parseInt(ratingInput.value) || 5));
+            const text = textInput.value.trim();
+
+            if (!name || !text) {
+                alert("Silakan isi nama/username dan isi ulasan terlebih dahulu.");
+                if (!name) nameInput.focus();
+                else textInput.focus();
+                return;
+            }
+
+            if (!Array.isArray(appData.reviews)) {
+                appData.reviews = [];
+            }
+            appData.reviews.unshift({ name, rating, text });
+            nameInput.value = '';
+            ratingInput.value = '5';
+            textInput.value = '';
+            renderAdminReviewsList();
+            renderApp();
+        }
+
+        function updateReviewField(index, field, value) {
+            if (!Array.isArray(appData.reviews) || !appData.reviews[index]) return;
+            appData.reviews[index][field] = value;
+            renderApp();
+        }
+
+        function deleteReview(index) {
+            if (!Array.isArray(appData.reviews)) return;
+            appData.reviews.splice(index, 1);
+            renderAdminReviewsList();
+            renderApp();
+        }
+
+        function saveAdminSettings() {
+            ['profil', 'produk', 'sosis', 'telur', 'poster'].forEach(key => {
+                const urlInput = document.getElementById(`adm-url-${key}`).value.trim();
+                if (urlInput && urlInput !== "[Gambar diunggah dari perangkat]") {
+                    tempPhotos[key] = urlInput;
+                }
+            });
+            appData.photos = { ...tempPhotos };
+
+            const qrisUrlInput = document.getElementById('adm-qris-url').value.trim();
+            let finalQris = tempQrisImage;
+            if (qrisUrlInput && qrisUrlInput !== "[Gambar diunggah dari perangkat]") {
+                finalQris = qrisUrlInput;
+            }
+
+            appData.orderUI = {
+                seller1Name: document.getElementById('adm-seller1-name').value.trim() || "Billy",
+                seller1Wa: document.getElementById('adm-seller1-wa').value.trim(),
+                seller2Name: document.getElementById('adm-seller2-name').value.trim() || "Dennis",
+                seller2Wa: document.getElementById('adm-seller2-wa').value.trim(),
+                qrisImage: finalQris
+            };
+
+            if (!appData.auth) appData.auth = { ...defaultData.auth };
+            const updatedPin = document.getElementById('adm-edit-pin').value.trim();
+            const updatedPass = document.getElementById('adm-new-password').value.trim();
+            if (!updatedPin) {
+                alert("PIN Admin tidak boleh kosong.");
+                document.getElementById('adm-edit-pin').focus();
+                return;
+            }
+            if (!updatedPass) {
+                alert("Password Admin tidak boleh kosong.");
+                document.getElementById('adm-new-password').focus();
+                return;
+            }
+            appData.auth.pin = updatedPin;
+            appData.auth.password = updatedPass;
+            appData.status = document.getElementById('adm-status').value;
+            appData.prices.main = parseInt(document.getElementById('adm-price-main').value) || 20000;
+            appData.prices.sosis = parseInt(document.getElementById('adm-price-sosis').value) || 4000;
+            appData.prices.telur = parseInt(document.getElementById('adm-price-telur').value) || 3000;
+
+            localStorage.setItem('macAndChillDataV4', JSON.stringify(appData));
+            renderApp();
+            toggleAdminModal();
+        }
+
+        function resetDefaultData() {
+            localStorage.removeItem('macAndChillDataV4');
+            appData = JSON.parse(JSON.stringify(defaultData));
+            tempPhotos = { ...appData.photos };
+            tempQrisImage = appData.orderUI.qrisImage;
+            loadAdminValues();
+            renderApp();
+        }
+
+        renderApp();
+    </script>
+</body>
+</html>
